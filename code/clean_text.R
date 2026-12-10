@@ -54,6 +54,21 @@ normalize_encoding <- function(text) {
 #     return(cleaned)
 # }
 
+remove_accents <- function(text) {
+  if (is.null(text) || length(text) == 0L) {
+    return(character(0))
+  }
+
+  out <- as.character(text)
+  valid <- !is.na(out) & nzchar(out)
+  if (!any(valid)) {
+    return(out)
+  }
+
+
+  return(out)
+}
+
 # Normalize plural forms to singular (e.g., "gatos" -> "gato", "peces" -> "pez")
 normalize_document_name <- function(name) {
     if (is.na(name) || name == "") return(NA_character_)
