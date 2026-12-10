@@ -24,6 +24,20 @@ parse_documents_to_paragraphs <- function(directory, data_table_path) {
 
     # documents_list <- vector(mode = "list", length = nrow(data_table))
 
+    # Read metadata table with document paths and dates
+  metadata_df <- read.table(data_table_path, sep = "\t", header = FALSE, col.names = c("document", "date"), stringsAsFactors = FALSE)
+  metadata_df$date <- gsub("/", "-", metadata_df$date)
+  metadata_df$origin_file <- basename(metadata_df$document)
+
+  raw_doc_ids <- vapply(metadata_df$origin_file, normalize_document_name, FUN.VALUE = character(1))
+  valid_ids <- !is.na(raw_doc_ids) & nzchar(raw_doc_ids)
+  if (any(valid_ids)) {
+    raw_doc_ids[valid_ids] <- make.unique(raw_doc_ids[valid_ids], sep = "_")
+  }
+  metadata_df$doc_id <- raw_doc_ids
+
+  documents_list <- vector(mode = "list", length = nrow(metadata_df))
+
     # Loop per document to read and parse into paragraphs
     # for (i in seq_along(data_table$origin_document)) {
     for (i in seq_len(nrow(data_table))) {
