@@ -19,6 +19,12 @@ normalize_encoding <- function(text) {
   # 1. Try UTF-8 first (validating existing UTF-8 bytes)
   conv <- iconv(out, from = "UTF-8", to = "UTF-8", sub = NA_character_)
 
+  # 2. Fallback to Windows-1252 for remaining invalid/non-UTF-8 entries
+  need_fix <- !na_orig & is.na(conv)
+  if (any(need_fix)) {
+    conv[need_fix] <- iconv(out[need_fix], from = "Windows-1252", to = "UTF-8", sub = NA_character_)
+  }
+
 
 
   return(conv)
