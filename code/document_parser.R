@@ -38,7 +38,47 @@ parse_documents_to_paragraphs <- function(directory, data_table_path) {
 
   documents_list <- vector(mode = "list", length = nrow(metadata_df))
 
+for (i in seq_len(nrow(metadata_df))) {
+    file_path <- file.path(directory, metadata_df$origin_file[i])
 
+    if (!file.exists(file_path)) {
+      message("File not found, skipping: ", file_path)
+      next
+    }
+
+    raw_lines <- readLines(file_path, warn = FALSE)
+    if (length(raw_lines) == 0L) {
+      message("Empty file, skipping: ", file_path)
+      next
+    }
+
+    clean_lines <- normalize_encoding(raw_lines)
+    non_empty_lines <- clean_lines[!is.na(clean_lines) & nzchar(trimws(clean_lines))]
+
+    if (length(non_empty_lines) == 0L) {
+      message("File has no non-empty paragraphs, skipping: ", file_path)
+      next
+    }
+
+    # Prevent tabs or line breaks inside text from breaking TSV export
+    sanitized_text <- gsub("[\t\r\n]+", " ", non_empty_lines, perl = TRUE)
+    paragraph_ids <- seq_along(sanitized_text)
+    doc_name <- metadata_df$doc_id[i]
+
+    doc_tibble <- tibble(
+      para_id = paste0(doc_name, "_p", paragraph_ids),
+      document = doc_name,
+      original_file = metadata_df$origin_file[i],
+      date = as.character(metadata_df$date[i]),
+      paragraph_id = paragraph_ids,
+      text = sanitized_text
+    )
+
+    documents_list[[i]] <- doc_tibble
+  }
+
+  return(parsed_df)
+}
 
 #     # Loop per document to read and parse into paragraphs
 #     # for (i in seq_along(data_table$origin_document)) {
