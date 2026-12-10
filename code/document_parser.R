@@ -77,6 +77,16 @@ for (i in seq_len(nrow(metadata_df))) {
     documents_list[[i]] <- doc_tibble
   }
 
+  parsed_df <- bind_rows(documents_list)
+
+  if (nrow(parsed_df) > 0L) {
+    parsed_df <- parsed_df %>%
+      mutate(
+        document = factor(document, levels = unique(document)),
+        date = factor(date, levels = unique(date))
+      )
+  }
+
   return(parsed_df)
 }
 
