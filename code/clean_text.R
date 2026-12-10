@@ -102,6 +102,26 @@ normalize_document_name <- function(name) {
     return(longest_word)
 }
 
+# normalize_document_name <- function(name) {
+#   if (is.na(name) || !nzchar(trimws(name))) {
+#     return(NA_character_)
+#   }
+
+#   clean_name <- normalize_encoding(name)
+#   clean_name <- basename(clean_name)
+#   clean_name <- tolower(clean_name)
+#   clean_name <- tools::file_path_sans_ext(clean_name)
+#   clean_name <- remove_accents(clean_name)
+#   clean_name <- gsub("[^a-z0-9]+", "_", clean_name, perl = TRUE)
+#   clean_name <- gsub("^_+|_+$", "", clean_name, perl = TRUE)
+
+#   if (!nzchar(clean_name)) {
+#     return(NA_character_)
+#   }
+
+#   return(clean_name)
+# }
+
 # Usful for removing noise before tokenizing or generating embeddings
 # clean_general_text <- function(text) {
 #     if (is.na(text) || text == "") return(text)
