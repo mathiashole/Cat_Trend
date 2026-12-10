@@ -11,18 +11,18 @@ parse_documents_to_paragraphs <- function(directory, data_table_path) {
         stop(paste("ERROR [Parser]: Metadata table not found at:", data_table_path))
     }
 
-    # Read the metadata table with document paths and dates
-    data_table <- read.table(data_table_path, sep = "\t", header = FALSE, col.names = c("document", "date"), stringsAsFactors = FALSE)
-    data_table$date <- gsub("/", "-", data_table$date)
+    # # Read the metadata table with document paths and dates
+    # data_table <- read.table(data_table_path, sep = "\t", header = FALSE, col.names = c("document", "date"), stringsAsFactors = FALSE)
+    # data_table$date <- gsub("/", "-", data_table$date)
 
-    # Normaliztion of document names with clean.R functions
-    data_table$origin_document <- basename(data_table$document)
-    data_table$document <- sapply(data_table$origin_document, normalize_document_name)
+    # # Normaliztion of document names with clean.R functions
+    # data_table$origin_document <- basename(data_table$document)
+    # data_table$document <- sapply(data_table$origin_document, normalize_document_name)
 
-    # Initialize empty tibble to store paragraphs
-    # infoText <- tibble(document = character(), date = character(), paragraph_id = numeric(), text = character())
+    # # Initialize empty tibble to store paragraphs
+    # # infoText <- tibble(document = character(), date = character(), paragraph_id = numeric(), text = character())
 
-    documents_list <- vector(mode = "list", length = nrow(data_table))
+    # documents_list <- vector(mode = "list", length = nrow(data_table))
 
     # Loop per document to read and parse into paragraphs
     # for (i in seq_along(data_table$origin_document)) {
