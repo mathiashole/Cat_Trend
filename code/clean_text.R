@@ -25,6 +25,12 @@ normalize_encoding <- function(text) {
     conv[need_fix] <- iconv(out[need_fix], from = "Windows-1252", to = "UTF-8", sub = NA_character_)
   }
 
+  # 3. Fallback to Latin-1
+  need_fix <- !na_orig & is.na(conv)
+  if (any(need_fix)) {
+    conv[need_fix] <- iconv(out[need_fix], from = "latin1", to = "UTF-8", sub = NA_character_)
+  }
+
 
 
   return(conv)
