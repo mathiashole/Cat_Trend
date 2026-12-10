@@ -37,7 +37,12 @@ normalize_encoding <- function(text) {
     conv[need_fix] <- iconv(out[need_fix], from = "", to = "UTF-8", sub = " ")
   }
 
-
+  # 5. Normalize Unicode composition (NFC) and strip non-printable control characters
+  valid_idx <- !is.na(conv)
+  if (any(valid_idx)) {
+    conv[valid_idx] <- stringi::stri_trans_nfc(conv[valid_idx])
+    conv[valid_idx] <- gsub("[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]", "", conv[valid_idx], perl = TRUE)
+  }
 
   return(conv)
 }
