@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 parse_documents_to_paragraphs <- function(directory, data_table_path) {
 
     if (!file.exists(data_table_path)) {
-        stop(paste("ERROR [Parser]: No se encuentra la tabla de metadatos en:", data_table_path))
+        stop(paste("ERROR [Parser]: Metadata table not found at:", data_table_path))
     }
 
     # Read the metadata table with document paths and dates
