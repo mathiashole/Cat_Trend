@@ -2,10 +2,20 @@
 
 library(stringr)
 
-normalize_encoding <- function(text) {
-    text <- iconv(text, from = "", to = "UTF-8", sub = "")
+# normalize_encoding <- function(text) {
+#     text <- iconv(text, from = "", to = "UTF-8", sub = "")
 
-    return(text)
+#     return(text)
+# }
+
+normalize_encoding <- function(text) {
+  if (is.null(text) || length(text) == 0L) {
+    return(character(0))
+  }
+
+
+
+  return(conv)
 }
 
 remove_accents <- function(text) {
