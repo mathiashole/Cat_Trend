@@ -103,13 +103,29 @@ normalize_document_name <- function(name) {
 }
 
 # Usful for removing noise before tokenizing or generating embeddings
-clean_general_text <- function(text) {
-    if (is.na(text) || text == "") return(text)
+# clean_general_text <- function(text) {
+#     if (is.na(text) || text == "") return(text)
 
-    text <- tolower(text)
-    text <- remove_accents(text)
-    text <- gsub("[^a-z0-9\\s]", " ", text) # Keep letters, numbers and spaces
-    text <- str_squish(text) # Remove extra spaces
+#     text <- tolower(text)
+#     text <- remove_accents(text)
+#     text <- gsub("[^a-z0-9\\s]", " ", text) # Keep letters, numbers and spaces
+#     text <- str_squish(text) # Remove extra spaces
 
-    return(text)
+#     return(text)
+# }
+clean_general_text <- function(text, strip_accents = TRUE) {
+  if (is.na(text) || !nzchar(trimws(text))) {
+    return("")
+  }
+
+  out <- normalize_encoding(text)
+  out <- tolower(out)
+
+  if (isTRUE(strip_accents)) {
+    out <- remove_accents(out)
+  }
+
+  # Keep letters, numbers, and spaces; collapse extra whitespace
+  out <- gsub("[^a-z0-9\\s]", " ", out, perl = TRUE)
+  return(stringr::str_squish(out))
 }
