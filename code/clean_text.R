@@ -69,7 +69,12 @@ remove_accents <- function(text) {
   nfc_vec <- stringi::stri_trans_nfc(out[valid])
   ascii_vec <- stringi::stri_trans_general(nfc_vec, "Latin-ASCII")
 
-
+  # Fallback for any remaining non-ASCII characters
+  fallback_vec <- iconv(ascii_vec, from = "UTF-8", to = "ASCII//TRANSLIT", sub = "")
+  still_na <- is.na(fallback_vec)
+  if (any(still_na)) {
+    fallback_vec[still_na] <- gsub("[^\\x20-\\x7E]", "", ascii_vec[still_na], perl = TRUE)
+  }
 
   out[valid] <- fallback_vec
   return(out)
