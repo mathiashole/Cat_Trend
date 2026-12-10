@@ -9,18 +9,14 @@ suppressPackageStartupMessages({
 source("code/clean_text.R")
 
 load_stopwords <- function(language, custom_stopwords_path = NULL) {
-    language <- tolower(language)
-    # Charge stopwords list based on the language
-    if (language %in% c("es", "sp")) {
+    lang_clean <- tolower(trimws(as.character(language)))
 
-        stopwords_list <- stopwords(language = "es", source = "stopwords-iso")
-
-    }   else if (language %in% c("en")) {
-
-        stopwords_list <- stopwords(language = "en", source = "stopwords-iso")
-
+    if (lang_clean %in% c("es", "sp")) {
+        stopwords_vec <- stopwords::stopwords(language = "es", source = "stopwords-iso")
+    } else if (lang_clean %in% c("en")) {
+        stopwords_vec <- stopwords::stopwords(language = "en", source = "stopwords-iso")
     } else {
-        stop("ERROR [Tokenizer]: Languague invalid 'SP' o 'EN'.")
+        stop("ERROR [Tokenizer]: Invalid language. Use 'es'/'sp' or 'en'.")
     }
 
     # Integrate personalized stopwords
