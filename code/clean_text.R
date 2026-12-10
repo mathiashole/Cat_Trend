@@ -13,6 +13,12 @@ normalize_encoding <- function(text) {
     return(character(0))
   }
 
+  out <- as.character(text)
+  na_orig <- is.na(out)
+
+  # 1. Try UTF-8 first (validating existing UTF-8 bytes)
+  conv <- iconv(out, from = "UTF-8", to = "UTF-8", sub = NA_character_)
+
 
 
   return(conv)
