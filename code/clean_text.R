@@ -31,6 +31,12 @@ normalize_encoding <- function(text) {
     conv[need_fix] <- iconv(out[need_fix], from = "latin1", to = "UTF-8", sub = NA_character_)
   }
 
+  # 4. Last-resort system encoding with space replacement for unconvertible bytes
+  need_fix <- !na_orig & is.na(conv)
+  if (any(need_fix)) {
+    conv[need_fix] <- iconv(out[need_fix], from = "", to = "UTF-8", sub = " ")
+  }
+
 
 
   return(conv)
