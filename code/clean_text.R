@@ -65,7 +65,13 @@ remove_accents <- function(text) {
     return(out)
   }
 
+  # Vectorized NFC normalization and ICU Latin-ASCII transliteration
+  nfc_vec <- stringi::stri_trans_nfc(out[valid])
+  ascii_vec <- stringi::stri_trans_general(nfc_vec, "Latin-ASCII")
 
+
+
+  out[valid] <- fallback_vec
   return(out)
 }
 
