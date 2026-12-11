@@ -20,26 +20,53 @@ load_stopwords <- function(language, custom_stopwords_path = NULL) {
     }
 
     # Integrate personalized stopwords
-    if (!is.null(custom_stopwords_path) && nzchar(trimws(custom_stopwords_path)) && custom_stopwords_path != "null") {
-        if (file.exists(custom_stopwords_path)) {
-            cat("[Tokenizer] Charge personalized stopword:", custom_stopwords_path, "\n")
+    # if (!is.null(custom_stopwords_path) && nzchar(trimws(custom_stopwords_path)) && custom_stopwords_path != "null") {
+    #     if (file.exists(custom_stopwords_path)) {
+    #         cat("[Tokenizer] Charge personalized stopword:", custom_stopwords_path, "\n")
 
-            # Read file and process custom stopwords
-            custom_words <- readLines(custom_stopwords_path, warn = FALSE) %>%
-                vapply(clean_general_text, FUN.VALUE = character(1)) %>%
-                # sapply(clean_general_text) %>%
-                # tolower() %>%
-                trimws()
+    #         # Read file and process custom stopwords
+    #         custom_words <- readLines(custom_stopwords_path, warn = FALSE) %>%
+    #             vapply(clean_general_text, FUN.VALUE = character(1)) %>%
+    #             # sapply(clean_general_text) %>%
+    #             # tolower() %>%
+    #             trimws()
 
-            custom_words <- custom_words[custom_words != ""]
+    #         custom_words <- custom_words[custom_words != ""]
 
-            # Merge with default stopwords and ensure uniqueness
-            stopwords_list <- unique(c(stopwords_list, custom_words))
-        } else {
-            warning(paste("Don't find personalized stopword file:", custom_stopwords_path, ". We use stopword default."))
-        }
+    #         # Merge with default stopwords and ensure uniqueness
+    #         stopwords_list <- unique(c(stopwords_list, custom_words))
+    #     } else {
+    #         warning(paste("Don't find personalized stopword file:", custom_stopwords_path, ". We use stopword default."))
+    #     }
+    # }
+    # return(stopwords_list)
+
+    if (!is.null(custom_stopwords_path) &&
+      length(custom_stopwords_path) == 1L &&
+      !is.na(custom_stopwords_path) &&
+      nzchar(trimws(custom_stopwords_path)) &&
+      tolower(trimws(custom_stopwords_path)) != "null") {
+
+    if (file.exists(custom_stopwords_path)) {
+      message("[Tokenizer] Loading custom stopwords from: ", custom_stopwords_path)
+
+      raw_custom <- readLines(custom_stopwords_path, warn = FALSE)
+      clean_custom <- vapply(
+        raw_custom,
+        function(line) clean_general_text(line, strip_accents = TRUE),
+        FUN.VALUE = character(1),
+        USE.NAMES = FALSE
+      )
+      clean_custom <- trimws(clean_custom)
+      clean_custom <- clean_custom[nzchar(clean_custom)]
+
+      stopwords_vec <- unique(c(stopwords_vec, clean_custom))
+    } else {
+      warning(paste("Custom stopwords file not found:", custom_stopwords_path, "- using default stopwords."))
     }
-    return(stopwords_list)
+  }
+
+  return(stopwords_vec)
 }
 
 # # Internal function to proccess complex n-grams
