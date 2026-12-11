@@ -82,6 +82,23 @@ tokenize_corpus <- function(paragraphs_df, language, ngram_number, custom_stopwo
 
   stopwords_vec <- load_stopwords(language, custom_stopwords_path)
 
+  is_valid_token <- function(x) {
+    if (is.na(x) || !nzchar(x)) {
+      return(FALSE)
+    }
+    token_lc <- tolower(x)
+    if (nchar(token_lc) < min_len) {
+      return(FALSE)
+    }
+    if (isTRUE(remove_numbers) && grepl("\\d+", token_lc, perl = TRUE)) {
+      return(FALSE)
+    }
+    if (isTRUE(drop_any_stopword) && (token_lc %in% stopwords_vec)) {
+      return(FALSE)
+    }
+    return(TRUE)
+  }
+
 
 
   return(tokens_df)
