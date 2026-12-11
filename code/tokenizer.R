@@ -41,11 +41,7 @@ load_stopwords <- function(language, custom_stopwords_path = NULL) {
     # }
     # return(stopwords_list)
 
-    if (!is.null(custom_stopwords_path) &&
-      length(custom_stopwords_path) == 1L &&
-      !is.na(custom_stopwords_path) &&
-      nzchar(trimws(custom_stopwords_path)) &&
-      tolower(trimws(custom_stopwords_path)) != "null") {
+    if (!is.null(custom_stopwords_path) && length(custom_stopwords_path) == 1L && !is.na(custom_stopwords_path) && nzchar(trimws(custom_stopwords_path)) && tolower(trimws(custom_stopwords_path)) != "null") {
 
     if (file.exists(custom_stopwords_path)) {
       message("[Tokenizer] Loading custom stopwords from: ", custom_stopwords_path)
