@@ -99,7 +99,30 @@ tokenize_corpus <- function(paragraphs_df, language, ngram_number, custom_stopwo
     return(TRUE)
   }
 
+  generate_ngrams <- function(df, n_val) {
+    word_cols <- paste0("word", seq_len(n_val))
 
+    df %>%
+      tidytext::unnest_tokens(word, text, token = "ngrams", n = n_val) %>%
+      tidyr::separate(word, into = word_cols, sep = " ", fill = "right") %>%
+      dplyr::filter(dplyr::if_all(dplyr::all_of(word_cols), ~ vapply(.x, is_valid_token, logical(1)))) %>%
+      tidyr::unite(word, dplyr::all_of(word_cols), sep = " ")
+  }
+
+  ngram_str <- as.character(ngram_number)
+
+  if (ngram_str %in% c("1", "")) {
+    tokens_df <- paragraphs_df %>%
+      tidytext::unnest_tokens(word, text) %>%
+      dplyr::filter(vapply(word, is_valid_token, logical(1)))
+  } else if (ngram_str %in% c("2", "3", "4")) {
+    tokens_df <- generate_ngrams(paragraphs_df, as.integer(ngram_str))
+  } else {
+    stop("ERROR [Tokenizer]: Invalid ngram value. Use 1, 2, 3 or 4.")
+  }
+
+  tokens_df <- tokens_df %>%
+    dplyr::filter(!is.na(word) & nzchar(trimws(word)))
 
   return(tokens_df)
 }
