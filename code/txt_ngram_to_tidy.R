@@ -30,7 +30,8 @@ main_process_texts <- function(directory, language, ngram_number, date_hour, met
   cat("[2/3] Tokenizing and removing stopwords (N-grams:", ngram_number,")...\n")
 
   # Step B: Generate tokens
-  tokens_df <- tokenize_corpus(paragraphs_df, language, ngram_number, custom_stopwords_path = custom_stopwords)
+  # tokens_df <- tokenize_corpus(paragraphs_df, language, ngram_number, custom_stopwords_path = custom_stopwords)
+  tokens_df <- tokenize_corpus(paragraphs_df, language, ngram_number, custom_stopwords_path = custom_stopwords, min_word_length = min_word_length, remove_numbers = remove_numbers, drop_any_stopword = drop_any_stopword)
 
   cat("[3/3] Exporting final outputs...\n")
   # Main token output
