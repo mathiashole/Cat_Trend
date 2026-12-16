@@ -5,7 +5,9 @@ source("code/clean_text.R")
 source("code/document_parser.R")
 source("code/tokenizer.R")
 
-main_process_texts <- function(directory, language, ngram_number, date_hour, metadata_dir, output_dir, custom_stopwords = NULL) {
+# main_process_texts <- function(directory, language, ngram_number, date_hour, metadata_dir, output_dir, custom_stopwords = NULL) {
+main_process_texts <- function(directory, language, ngram_number, date_hour, metadata_dir, output_dir, custom_stopwords = NULL, min_word_length = 2L, remove_numbers = TRUE, drop_any_stopword = TRUE) {
+
   cat("[1/3] Parsing documents into structured tables...\n")
 
   # metadata_file <- file.path(output_dir, paste0("data_table_", date_hour, ".txt"))
@@ -15,9 +17,15 @@ main_process_texts <- function(directory, language, ngram_number, date_hour, met
   paragraphs_df <- parse_documents_to_paragraphs(directory, metadata_file)
 
   # Save intermediate paragraph structure
-  paragraphs_output <- file.path(output_dir, "paragraphs.tsv")
+  # paragraphs_output <- file.path(output_dir, "paragraphs.tsv")
 
-  write.table(paragraphs_df, file = paragraphs_output, row.names = FALSE, sep = "\t", quote = FALSE)
+  # write.table(paragraphs_df, file = paragraphs_output, row.names = FALSE, sep = "\t", quote = FALSE)
+  if (nrow(paragraphs_df) > 0L && "text" %in% colnames(paragraphs_df)) {
+    paragraphs_df$text <- gsub("[\t\r\n]+", " ", as.character(paragraphs_df$text), perl = TRUE)
+  }
+
+  paragraphs_output <- file.path(output_dir, "paragraphs.tsv")
+  utils::write.table(paragraphs_df, file = paragraphs_output, row.names = FALSE, sep = "\t", quote = FALSE)
 
   cat("[2/3] Tokenizing and removing stopwords (N-grams:", ngram_number,")...\n")
 
