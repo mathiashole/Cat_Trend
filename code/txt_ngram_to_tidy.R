@@ -39,7 +39,7 @@ main_process_texts <- function(directory, language, ngram_number, date_hour, met
 
   cat("[3/3] Exporting final outputs...\n")
   # Main token output
-  words_output <- file.path(output_dir, paste0("words_", date_hour, ".txt"))
+  # words_output <- file.path(output_dir, paste0("words_", date_hour, ".txt")) # same that paragraphs output
 
   write.table(tokens_df, file = words_output, row.names = FALSE, col.names = TRUE, sep = "\t", quote = FALSE)
 
