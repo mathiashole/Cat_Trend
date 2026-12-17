@@ -6,6 +6,18 @@ suppressPackageStartupMessages({
   library(lubridate)
 })
 
+calc_facet_dims <- function(ngroups) {
+  n_safe <- max(1L, as.integer(ngroups))
+  ncol <- ceiling(sqrt(n_safe))
+  nrow <- ceiling(n_safe / ncol)
+  list(
+    ncol = ncol,
+    nrow = nrow,
+    width = max(8, ncol * 3.5),
+    height = max(6, nrow * 2.8)
+  )
+}
+
 # Function to plot the frequency distribution of terms
 plot_term_frequency <- function(docs_words, group_var = "document", title="Term Frequency Distribution", xlab="Terms Frequency", ylab="Count") {
   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
