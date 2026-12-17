@@ -46,6 +46,10 @@ main_process_texts <- function(directory, language, ngram_number, date_hour, met
   # # Generic reusable token table
   # write.table(tokens_df, file = file.path(output_dir, "tokens.tsv"), row.names = FALSE, sep = "\t", quote = FALSE)
 
+  cat("[3/3] Exporting canonical tokens table...\n")
+  tokens_output <- file.path(output_dir, "tokens.tsv")
+  utils::write.table(tokens_df, file = tokens_output, row.names = FALSE, sep = "\t", quote = FALSE)
+
   return(tokens_df)
 
 }
