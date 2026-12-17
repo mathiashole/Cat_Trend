@@ -41,10 +41,10 @@ main_process_texts <- function(directory, language, ngram_number, date_hour, met
   # Main token output
   # words_output <- file.path(output_dir, paste0("words_", date_hour, ".txt")) # same that paragraphs output
 
-  write.table(tokens_df, file = words_output, row.names = FALSE, col.names = TRUE, sep = "\t", quote = FALSE)
+  # write.table(tokens_df, file = words_output, row.names = FALSE, col.names = TRUE, sep = "\t", quote = FALSE)
 
-  # Generic reusable token table
-  write.table(tokens_df, file = file.path(output_dir, "tokens.tsv"), row.names = FALSE, sep = "\t", quote = FALSE)
+  # # Generic reusable token table
+  # write.table(tokens_df, file = file.path(output_dir, "tokens.tsv"), row.names = FALSE, sep = "\t", quote = FALSE)
 
   return(tokens_df)
 
