@@ -262,6 +262,19 @@ plot_top_global <- function(docs_words, title = "Top 30 Most Frequent Words (All
 #     theme_minimal()
 # }
 
+plot_words_per_year <- function(df, title = "Frequency Distribution of Terms by Year", xlab = "Year", ylab = "Total Words") {
+  words_per_year <- df %>%
+    group_by(year) %>%
+    summarise(total_words = n(), .groups = "drop")
+
+  ggplot(words_per_year, aes(x = year, y = total_words)) +
+    geom_col(fill = "#FF5A5F") +
+    ggtitle(title) +
+    xlab(xlab) +
+    ylab(ylab) +
+    theme_minimal()
+}
+
 # Function to graph total words per year and per year
 plot_words_per_year_and_doc <- function(df, title="Term Frequency Distribution by Year and by Document", xlab="Year", ylab="Total Words per documents") {
   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
