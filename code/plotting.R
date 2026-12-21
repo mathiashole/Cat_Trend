@@ -341,5 +341,22 @@ plot_words_per_year_and_doc <- function(df, title = "Term Frequency Distribution
 #   ggsave(filename, plot = plot, width = width, height = height, limitsize = FALSE)
 # }
 
-# need debug this or other scripts
+save_plot_to_pdf <- function(plot, filename, width = NULL, height = NULL) {
+  if (is.null(width)) {
+    width <- attr(plot, "width")
+  }
+  if (is.null(width) || length(width) == 0L || is.na(width)) {
+    width <- 8
+  }
+
+  if (is.null(height)) {
+    height <- attr(plot, "height")
+  }
+  if (is.null(height) || length(height) == 0L || is.na(height)) {
+    height <- 6
+  }
+
+  dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
+  ggsave(filename, plot = plot, width = width, height = height, limitsize = FALSE)
+}
 
