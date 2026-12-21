@@ -209,21 +209,22 @@ plot_top_10 <- function(docs_words, group_var = "document", title = "Top 10 Most
   return(p)
 }
 
-plot_top_global <- function(docs_words, title="Top 10 Most Frequent Words (All Documents)", xlab=NULL, ylab="Number of words") {
-  global_top <- docs_words %>%
-    group_by(word) %>%
-    summarise(total_n = sum(n), .groups = 'drop') %>%
-    # arrange(desc(total_n)) %>%
-    # top_n(30, total_n)
-    slice_max(order_by = total_n, n = 30, with_ties = FALSE)
+# Plot top words globally across the whole corpus
+# plot_top_global <- function(docs_words, title="Top 10 Most Frequent Words (All Documents)", xlab=NULL, ylab="Number of words") {
+#   global_top <- docs_words %>%
+#     group_by(word) %>%
+#     summarise(total_n = sum(n), .groups = 'drop') %>%
+#     # arrange(desc(total_n)) %>%
+#     # top_n(30, total_n)
+#     slice_max(order_by = total_n, n = 30, with_ties = FALSE)
   
-  ggplot(global_top, aes(x = reorder(word, total_n), y = total_n)) +
-    geom_col(fill = "#0072B2") +
-    coord_flip() +
-    theme_minimal() +
-    ggtitle(title) +
-    labs(x = xlab, y = ylab)
-}
+#   ggplot(global_top, aes(x = reorder(word, total_n), y = total_n)) +
+#     geom_col(fill = "#0072B2") +
+#     coord_flip() +
+#     theme_minimal() +
+#     ggtitle(title) +
+#     labs(x = xlab, y = ylab)
+# }
 
 # # Funtion to extract year from date column
 # extract_year <- function(df) {
