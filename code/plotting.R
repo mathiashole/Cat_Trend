@@ -322,24 +322,24 @@ plot_words_per_year_and_doc <- function(df, title = "Term Frequency Distribution
   return(p)
 }
 
-# Feature to save a chart to PDF with fixed sizes
-save_plot_to_pdf <- function(plot, filename, width = 8, height = 6) {
-    if (is.null(width))
-        width <- attr(plot, "width")
+# Save ggplot object to PDF using explicit dimensions, plot attributes, or fallback defaults
+# save_plot_to_pdf <- function(plot, filename, width = 8, height = 6) {
+#     if (is.null(width))
+#         width <- attr(plot, "width")
 
-    if (is.null(width))
-        width <- 8
+#     if (is.null(width))
+#         width <- 8
 
-    if (is.null(height))
-        height <- attr(plot, "height")
+#     if (is.null(height))
+#         height <- attr(plot, "height")
 
-    if (is.null(height))
-        height <- 6
+#     if (is.null(height))
+#         height <- 6
 
-  dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
+#   dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
 
-  ggsave(filename, plot = plot, width = width, height = height, limitsize = FALSE)
-}
+#   ggsave(filename, plot = plot, width = width, height = height, limitsize = FALSE)
+# }
 
 # need debug this or other scripts
 
