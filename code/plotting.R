@@ -226,6 +226,20 @@ plot_top_10 <- function(docs_words, group_var = "document", title = "Top 10 Most
 #     labs(x = xlab, y = ylab)
 # }
 
+plot_top_global <- function(docs_words, title = "Top 30 Most Frequent Words (All Documents)", xlab = NULL, ylab = "Number of words", top_n = 30L) {
+  global_top <- docs_words %>%
+    group_by(word) %>%
+    summarise(total_n = sum(n), .groups = "drop") %>%
+    slice_max(order_by = total_n, n = top_n, with_ties = FALSE)
+
+  ggplot(global_top, aes(x = reorder(word, total_n), y = total_n)) +
+    geom_col(fill = "#0072B2") +
+    coord_flip() +
+    ggtitle(title) +
+    labs(x = xlab, y = ylab) +
+    theme_minimal()
+}
+
 # # Funtion to extract year from date column
 # extract_year <- function(df) {
 #   df %>%
