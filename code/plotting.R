@@ -105,39 +105,63 @@ plot_zipfs_law <- function(docs_words, group_var = "document", title = "Zipf's L
 }
 
 # Function to graph TF-IDF
-plot_tf_idf <- function(docs_words, group_var = "document", title="Top 10 Words by TF-IDF", xlab=NULL, ylab="tf-idf") {
-  ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+# plot_tf_idf <- function(docs_words, group_var = "document", title="Top 10 Words by TF-IDF", xlab=NULL, ylab="tf-idf") {
+#   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
 
-  ncol <- ceiling(sqrt(ngroups))
-  nrow <- ceiling(ngroups / ncol)
+#   ncol <- ceiling(sqrt(ngroups))
+#   nrow <- ceiling(ngroups / ncol)
 
-  width  <- max(8,  ncol * 3.5)
-  height <- max(6,  nrow * 2.8)
+#   width  <- max(8,  ncol * 3.5)
+#   height <- max(6,  nrow * 2.8)
   
-  docs_words %>%
-    select(-total) %>%
-    # arrange(desc(tf_idf)) %>%
-    # mutate(word = factor(word, levels = rev(unique(word)))) %>% 
-    # group_by(document) %>% 
-    # top_n(10) %>% 
-    # group_by(document) %>%
+#   docs_words %>%
+#     select(-total) %>%
+#     # arrange(desc(tf_idf)) %>%
+#     # mutate(word = factor(word, levels = rev(unique(word)))) %>% 
+#     # group_by(document) %>% 
+#     # top_n(10) %>% 
+#     # group_by(document) %>%
+#     group_by(.data[[group_var]]) %>%
+#     slice_max(order_by = tf_idf, n = 10, with_ties = FALSE) %>%
+#     ungroup() %>%
+#     # mutate(word = reorder_within(word, tf_idf, document)) %>%
+#     # ggplot(aes(word, tf_idf, fill = document)) +
+#     mutate(word = reorder_within(word, tf_idf, .data[[group_var]])) %>%
+#     ggplot(aes(word, tf_idf, fill = .data[[group_var]])) +
+#     geom_col(show.legend = FALSE) +
+#     labs(x = xlab, y = ylab) +
+#     scale_x_reordered() +
+#     # facet_wrap(~document, ncol = 3, scales = "free") +
+#     facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free") +
+#     coord_flip()
+#     # facet_wrap(~document, ncol = 3, scales = "free") +
+#     # coord_flip() +
+#     # ggtitle(title) +
+#     # theme_minimal()
+# }
+
+plot_tf_idf <- function(docs_words, group_var = "document", title = "Top 10 Words by TF-IDF", xlab = NULL, ylab = "TF-IDF", top_n = 10L) {
+  ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+  dims <- calc_facet_dims(ngroups)
+
+  p <- docs_words %>%
+    select(-dplyr::any_of("total")) %>%
     group_by(.data[[group_var]]) %>%
-    slice_max(order_by = tf_idf, n = 10, with_ties = FALSE) %>%
+    slice_max(order_by = tf_idf, n = top_n, with_ties = FALSE) %>%
     ungroup() %>%
-    # mutate(word = reorder_within(word, tf_idf, document)) %>%
-    # ggplot(aes(word, tf_idf, fill = document)) +
-    mutate(word = reorder_within(word, tf_idf, .data[[group_var]])) %>%
-    ggplot(aes(word, tf_idf, fill = .data[[group_var]])) +
+    mutate(word = tidytext::reorder_within(word, tf_idf, .data[[group_var]])) %>%
+    ggplot(aes(x = word, y = tf_idf, fill = .data[[group_var]])) +
     geom_col(show.legend = FALSE) +
+    tidytext::scale_x_reordered() +
+    facet_wrap(vars(.data[[group_var]]), ncol = dims$ncol, scales = "free") +
+    coord_flip() +
+    ggtitle(title) +
     labs(x = xlab, y = ylab) +
-    scale_x_reordered() +
-    # facet_wrap(~document, ncol = 3, scales = "free") +
-    facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free") +
-    coord_flip()
-    # facet_wrap(~document, ncol = 3, scales = "free") +
-    # coord_flip() +
-    # ggtitle(title) +
-    # theme_minimal()
+    theme_minimal()
+
+  attr(p, "width") <- dims$width
+  attr(p, "height") <- dims$height
+  return(p)
 }
 
 plot_top_10 <- function(docs_words, group_var = "document", title="Top 10 Most Frequent Words per Document", xlab=NULL, ylab="Number of words") {
