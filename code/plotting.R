@@ -300,6 +300,28 @@ plot_words_per_year <- function(df, title = "Frequency Distribution of Terms by 
 #     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 # }
 
+plot_words_per_year_and_doc <- function(df, title = "Term Frequency Distribution by Year and by Document", xlab = "Year", ylab = "Total Words per document") {
+  ngroups <- dplyr::n_distinct(df$document)
+  dims <- calc_facet_dims(ngroups)
+
+  words_per_year_and_doc <- df %>%
+    group_by(document, year) %>%
+    summarise(total_words = n(), .groups = "drop")
+
+  p <- ggplot(words_per_year_and_doc, aes(x = factor(year), y = total_words, fill = document)) +
+    geom_col(show.legend = FALSE) +
+    facet_wrap(~ document, ncol = dims$ncol, scales = "free") +
+    ggtitle(title) +
+    xlab(xlab) +
+    ylab(ylab) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+  attr(p, "width") <- dims$width
+  attr(p, "height") <- dims$height
+  return(p)
+}
+
 # Feature to save a chart to PDF with fixed sizes
 save_plot_to_pdf <- function(plot, filename, width = 8, height = 6) {
     if (is.null(width))
