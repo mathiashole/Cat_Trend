@@ -275,30 +275,30 @@ plot_words_per_year <- function(df, title = "Frequency Distribution of Terms by 
     theme_minimal()
 }
 
-# Function to graph total words per year and per year
-plot_words_per_year_and_doc <- function(df, title="Term Frequency Distribution by Year and by Document", xlab="Year", ylab="Total Words per documents") {
-  ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+# Plot total words per year and document
+# plot_words_per_year_and_doc <- function(df, title="Term Frequency Distribution by Year and by Document", xlab="Year", ylab="Total Words per documents") {
+#   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
 
-  ncol <- ceiling(sqrt(ngroups))
-  nrow <- ceiling(ngroups / ncol)
+#   ncol <- ceiling(sqrt(ngroups))
+#   nrow <- ceiling(ngroups / ncol)
 
-  width  <- max(8,  ncol * 3.5)
-  height <- max(6,  nrow * 2.8)
+#   width  <- max(8,  ncol * 3.5)
+#   height <- max(6,  nrow * 2.8)
   
-  words_per_year_and_doc <- df %>%
-    # extract_year() %>%
-    group_by(document, year) %>%
-    summarise(total_words = n(), .groups = 'drop')
+#   words_per_year_and_doc <- df %>%
+#     # extract_year() %>%
+#     group_by(document, year) %>%
+#     summarise(total_words = n(), .groups = 'drop')
   
-  ggplot(words_per_year_and_doc, aes(x = factor(year), y = total_words, fill = document)) +
-    geom_bar(stat = "identity") +
-    facet_wrap(~ document, ncol = ncol, scales = "free") +
-    ggtitle(title) +
-    xlab(xlab) +
-    ylab(ylab) +
-    theme_minimal() +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1))
-}
+#   ggplot(words_per_year_and_doc, aes(x = factor(year), y = total_words, fill = document)) +
+#     geom_bar(stat = "identity") +
+#     facet_wrap(~ document, ncol = ncol, scales = "free") +
+#     ggtitle(title) +
+#     xlab(xlab) +
+#     ylab(ylab) +
+#     theme_minimal() +
+#     theme(axis.text.x = element_text(angle = 45, hjust = 1))
+# }
 
 # Feature to save a chart to PDF with fixed sizes
 save_plot_to_pdf <- function(plot, filename, width = 8, height = 6) {
