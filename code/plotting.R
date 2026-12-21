@@ -164,27 +164,28 @@ plot_tf_idf <- function(docs_words, group_var = "document", title = "Top 10 Word
   return(p)
 }
 
-plot_top_10 <- function(docs_words, group_var = "document", title="Top 10 Most Frequent Words per Document", xlab=NULL, ylab="Number of words") {
-  ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+# Plot top N most frequent words per group
+# plot_top_10 <- function(docs_words, group_var = "document", title="Top 10 Most Frequent Words per Document", xlab=NULL, ylab="Number of words") {
+#   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
 
-  ncol <- ceiling(sqrt(ngroups))
-  nrow <- ceiling(ngroups / ncol)
+#   ncol <- ceiling(sqrt(ngroups))
+#   nrow <- ceiling(ngroups / ncol)
 
-  width  <- max(8,  ncol * 3.5)
-  height <- max(6,  nrow * 2.8)
+#   width  <- max(8,  ncol * 3.5)
+#   height <- max(6,  nrow * 2.8)
   
-  # ggplot(docs_words, aes(x = reorder_within(word, n, document), y = n, fill = document)) +
-  ggplot(docs_words, aes(x = reorder_within(word, n, .data[[group_var]]), y = n, fill = .data[[group_var]])) +
-    geom_bar(stat = "identity") +
-    scale_x_reordered() +
-    # facet_wrap(~document, ncol = 3, scales = "free") +
-    facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free") +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    ggtitle(title) +
-    labs(x = xlab, y = ylab) +
-    coord_flip()
-}
+#   # ggplot(docs_words, aes(x = reorder_within(word, n, document), y = n, fill = document)) +
+#   ggplot(docs_words, aes(x = reorder_within(word, n, .data[[group_var]]), y = n, fill = .data[[group_var]])) +
+#     geom_bar(stat = "identity") +
+#     scale_x_reordered() +
+#     # facet_wrap(~document, ncol = 3, scales = "free") +
+#     facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free") +
+#     theme_minimal() +
+#     theme(legend.position = "none") +
+#     ggtitle(title) +
+#     labs(x = xlab, y = ylab) +
+#     coord_flip()
+# }
 
 plot_top_global <- function(docs_words, title="Top 10 Most Frequent Words (All Documents)", xlab=NULL, ylab="Number of words") {
   global_top <- docs_words %>%
