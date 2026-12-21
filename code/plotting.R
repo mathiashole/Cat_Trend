@@ -59,24 +59,40 @@ plot_term_frequency <- function(docs_words, group_var = "document", title = "Ter
 }
 
 # Function to apply Zipf's Law and graph
-plot_zipfs_law <- function(docs_words, group_var = "document", title="Zipf's Law", xlab="Range", ylab="Term Frequency") {
-  freq_by_rank <- docs_words %>% 
-  # group_by(document) %>% 
-  group_by(.data[[group_var]]) %>% 
-  mutate(rank = row_number(), frecuencia_de_termino = n/total) %>% 
-  ungroup()
+# plot_zipfs_law <- function(docs_words, group_var = "document", title="Zipf's Law", xlab="Range", ylab="Term Frequency") {
+#   freq_by_rank <- docs_words %>% 
+#   # group_by(document) %>% 
+#   group_by(.data[[group_var]]) %>% 
+#   mutate(rank = row_number(), frecuencia_de_termino = n/total) %>% 
+#   ungroup()
   
-  # ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+#   # ngroups <- dplyr::n_distinct(docs_words[[group_var]])
 
-  # ncol <- ceiling(sqrt(ngroups))
-  # nrow <- ceiling(ngroups / ncol)
+#   # ncol <- ceiling(sqrt(ngroups))
+#   # nrow <- ceiling(ngroups / ncol)
 
-  # width  <- max(8,  ncol * 3.5)
-  # height <- max(6,  nrow * 2.8)
+#   # width  <- max(8,  ncol * 3.5)
+#   # height <- max(6,  nrow * 2.8)
 
-  # ggplot(freq_by_rank, aes(rank, frecuencia_de_termino, color = document)) + 
-  ggplot(freq_by_rank, aes(rank, frecuencia_de_termino, color = .data[[group_var]])) + 
-    # geom_line(size = 1, alpha = 0.8, show.legend = FALSE) + 
+#   # ggplot(freq_by_rank, aes(rank, frecuencia_de_termino, color = document)) + 
+#   ggplot(freq_by_rank, aes(rank, frecuencia_de_termino, color = .data[[group_var]])) + 
+#     # geom_line(size = 1, alpha = 0.8, show.legend = FALSE) + 
+#     geom_line(linewidth = 1, alpha = 0.8, show.legend = FALSE) +
+#     scale_x_log10() +
+#     scale_y_log10() +
+#     ggtitle(title) +
+#     xlab(xlab) +
+#     ylab(ylab) +
+#     theme_minimal()
+# }
+
+plot_zipfs_law <- function(docs_words, group_var = "document", title = "Zipf's Law", xlab = "Rank", ylab = "Term frequency (n / total)") {
+  freq_by_rank <- docs_words %>%
+    group_by(.data[[group_var]]) %>%
+    mutate(rank = row_number(), term_freq = n / total) %>%
+    ungroup()
+
+  p <- ggplot(freq_by_rank, aes(x = rank, y = term_freq, color = .data[[group_var]])) +
     geom_line(linewidth = 1, alpha = 0.8, show.legend = FALSE) +
     scale_x_log10() +
     scale_y_log10() +
@@ -84,6 +100,8 @@ plot_zipfs_law <- function(docs_words, group_var = "document", title="Zipf's Law
     xlab(xlab) +
     ylab(ylab) +
     theme_minimal()
+
+  return(p)
 }
 
 # Function to graph TF-IDF
