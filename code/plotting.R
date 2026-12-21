@@ -19,25 +19,43 @@ calc_facet_dims <- function(ngroups) {
 }
 
 # Function to plot the frequency distribution of terms
-plot_term_frequency <- function(docs_words, group_var = "document", title="Term Frequency Distribution", xlab="Terms Frequency", ylab="Count") {
+# plot_term_frequency <- function(docs_words, group_var = "document", title="Term Frequency Distribution", xlab="Terms Frequency", ylab="Count") {
+#   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+
+#     ncol <- ceiling(sqrt(ngroups))
+#     nrow <- ceiling(ngroups / ncol)
+
+#     width  <- max(8,  ncol * 3.5)
+#     height <- max(6,  nrow * 2.8)
+
+#   # ggplot(data = docs_words, aes(n/total, fill = document)) +
+#   ggplot(data = docs_words, aes(n/total, fill = .data[[group_var]])) +
+#     geom_histogram(show.legend = FALSE, bins = 30) +
+#     # facet_wrap(~document, ncol = 3, scales = "free_y") +
+#     facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free_y") +
+#     ggtitle(title) +
+#     xlab(xlab) +
+#     ylab(ylab) +
+#     theme_minimal()+
+#     theme(legend.position = "none")
+# }
+
+plot_term_frequency <- function(docs_words, group_var = "document", title = "Term Frequency Distribution", xlab = "Term frequency (n / total)", ylab = "Count") {
   ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+  dims <- calc_facet_dims(ngroups)
 
-    ncol <- ceiling(sqrt(ngroups))
-    nrow <- ceiling(ngroups / ncol)
-
-    width  <- max(8,  ncol * 3.5)
-    height <- max(6,  nrow * 2.8)
-
-  # ggplot(data = docs_words, aes(n/total, fill = document)) +
-  ggplot(data = docs_words, aes(n/total, fill = .data[[group_var]])) +
+  p <- ggplot(docs_words, aes(x = n / total, fill = .data[[group_var]])) +
     geom_histogram(show.legend = FALSE, bins = 30) +
-    # facet_wrap(~document, ncol = 3, scales = "free_y") +
-    facet_wrap(vars(.data[[group_var]]), ncol = ncol, scales = "free_y") +
+    facet_wrap(vars(.data[[group_var]]), ncol = dims$ncol, scales = "free_y") +
     ggtitle(title) +
     xlab(xlab) +
     ylab(ylab) +
-    theme_minimal()+
+    theme_minimal() +
     theme(legend.position = "none")
+
+  attr(p, "width") <- dims$width
+  attr(p, "height") <- dims$height
+  return(p)
 }
 
 # Function to apply Zipf's Law and graph
