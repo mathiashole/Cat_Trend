@@ -187,6 +187,28 @@ plot_tf_idf <- function(docs_words, group_var = "document", title = "Top 10 Word
 #     coord_flip()
 # }
 
+plot_top_10 <- function(docs_words, group_var = "document", title = "Top 10 Most Frequent Words", xlab = NULL, ylab = "Frequency", top_n = 10L) {
+  ngroups <- dplyr::n_distinct(docs_words[[group_var]])
+  dims <- calc_facet_dims(ngroups)
+
+  p <- docs_words %>%
+    group_by(.data[[group_var]]) %>%
+    slice_max(order_by = n, n = top_n, with_ties = FALSE) %>%
+    ungroup() %>%
+    ggplot(aes(x = tidytext::reorder_within(word, n, .data[[group_var]]), y = n, fill = .data[[group_var]])) +
+    geom_col(show.legend = FALSE) +
+    tidytext::scale_x_reordered() +
+    facet_wrap(vars(.data[[group_var]]), ncol = dims$ncol, scales = "free") +
+    coord_flip() +
+    ggtitle(title) +
+    labs(x = xlab, y = ylab) +
+    theme_minimal()
+
+  attr(p, "width") <- dims$width
+  attr(p, "height") <- dims$height
+  return(p)
+}
+
 plot_top_global <- function(docs_words, title="Top 10 Most Frequent Words (All Documents)", xlab=NULL, ylab="Number of words") {
   global_top <- docs_words %>%
     group_by(word) %>%
